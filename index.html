@@ -32,16 +32,27 @@
   var APP_URL = 'https://script.google.com/macros/s/AKfycbzPhJ1KA05CjVZDfoFjB8nhXVZkIkdiS1kI7vPLh_g5una_TRqE52yx2mVNeQFpjiXknQ/exec';
   var frame = document.getElementById('app');
   var abertura = document.getElementById('abertura');
+  function abrir(mes) {
+    abertura.style.display = 'flex';
+    abertura.style.opacity = 1;
+    frame.src = APP_URL + '?shell=1' + (mes ? '&m=' + mes : '');
+  }
   if (!navigator.onLine) {
     document.querySelector('#abertura p').style.display = 'none';
     document.getElementById('offline').style.display = 'block';
   } else {
-    frame.src = APP_URL;
     frame.addEventListener('load', function () {
       abertura.style.opacity = 0;
       setTimeout(function () { abertura.style.display = 'none'; }, 400);
     });
+    abrir();
   }
+  // Troca de mês pedida pelas setas do app
+  window.addEventListener('message', function (e) {
+    var ok = /\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin);
+    var mes = e.data && e.data.plininvestMes;
+    if (ok && /^\d{4}-\d{2}$/.test(mes || '')) abrir(mes);
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
