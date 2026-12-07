@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D2E">
+<title>Plininvest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #0F3D2E; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F5F1E6; }
+  #abertura {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #0F3D2E; color: #F5F1E6; font-family: Poppins, Arial, sans-serif; transition: opacity .4s; z-index: 2;
+  }
+  #abertura img { width: 96px; height: 96px; border-radius: 50%; }
+  #abertura p { margin-top: 16px; font-size: 13px; letter-spacing: 2px; color: #C9A227; text-transform: uppercase; }
+  #offline { display: none; padding: 24px; text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="abertura">
+  <img src="icon-192.png" alt="">
+  <p>Carregando…</p>
+  <div id="offline">Sem conexão com a internet. Os dados vêm da sua planilha e precisam de internet para abrir.</div>
+</div>
+<iframe id="app" title="Plininvest" allow="clipboard-write"></iframe>
+<script>
+  // Endereço do web app (Apps Script). Os dados continuam só na planilha.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzPhJ1KA05CjVZDfoFjB8nhXVZkIkdiS1kI7vPLh_g5una_TRqE52yx2mVNeQFpjiXknQ/exec';
+  var frame = document.getElementById('app');
+  var abertura = document.getElementById('abertura');
+  if (!navigator.onLine) {
+    document.querySelector('#abertura p').style.display = 'none';
+    document.getElementById('offline').style.display = 'block';
+  } else {
+    frame.src = APP_URL;
+    frame.addEventListener('load', function () {
+      abertura.style.opacity = 0;
+      setTimeout(function () { abertura.style.display = 'none'; }, 400);
+    });
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
