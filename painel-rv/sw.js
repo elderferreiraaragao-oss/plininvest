@@ -1,6 +1,6 @@
 // Guarda só a "casca" do Painel RV (tela de abertura e ícones). Os dados nunca ficam no celular.
-const CACHE = 'plininvest-painel-rv-v2';
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'plininvest-painel-rv-v3';
+const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=3', 'icon-512.png?v=3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));
