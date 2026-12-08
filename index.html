@@ -35,7 +35,7 @@
   function abrir(mes, aba) {
     abertura.style.display = 'flex';
     abertura.style.opacity = 1;
-    frame.src = APP_URL + '?shell=1' + (mes ? '&m=' + mes : '') + ((aba === 'ext' || aba === 'fix') ? '&aba=' + aba : '');
+    frame.src = APP_URL + '?shell=1' + (mes ? '&m=' + mes : '') + (/^(ext|fix|met)$/.test(aba || '') ? '&aba=' + aba : '');
   }
   if (!navigator.onLine) {
     document.querySelector('#abertura p').style.display = 'none';
