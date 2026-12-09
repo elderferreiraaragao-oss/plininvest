@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Plininvest · Receitas e Despesas",
-  "short_name": "Receitas e Despesas",
+  "name": "Plininvest · Painel R&D",
+  "short_name": "Painel R&D",
   "description": "Saldos, extrato e lançamentos da planilha Receitas e Despesas.",
   "lang": "pt-BR",
   "start_url": "./",
