@@ -1,6 +1,6 @@
 // Guarda só a "casca" do app (tela de abertura e ícones). Os dados nunca ficam no celular.
-const CACHE = 'plininvest-casca-v6';
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest?v=6', 'icon-192.png?v=6', 'icon-512.png?v=6'];
+const CACHE = 'plininvest-casca-v7';
+const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest?v=7', 'icon-192.png?v=7', 'icon-512.png?v=7'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));
